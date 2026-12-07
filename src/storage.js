@@ -1,4 +1,4 @@
-src/storage.js — 《星塵貓大作戰》本機存檔與解鎖判定模組
+// src/storage.js — 《星塵貓大作戰》本機存檔與解鎖判定模組
 
 import { CATS, ACHIEVEMENTS } from './config.js';
 
