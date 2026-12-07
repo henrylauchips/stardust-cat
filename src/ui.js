@@ -1,6 +1,6 @@
 // src/ui.js — 《星塵貓大作戰》單手直向 UI、極簡避動態島 HUD、選單、升級卡片與解鎖橫幅
 
-import { CATS, STAGES, WEAPONS, ACHIEVEMENTS } from './config.js';
+import { CATS, STAGES, WEAPONS, ACHIEVEMENTS, CAT_NEST_UPGRADES } from './config.js';
 import { drawCat } from './sprites.js';
 
 function escapeHtml(text) {
