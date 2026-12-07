@@ -280,3 +280,85 @@ export const STARDUST_REWARD = {
   bossBonus: { 1: 25, 2: 40, 3: 60 },
   minReward: 5,
 };
+
+// 無盡模式關卡定義 (獨立 id 避免干擾主線關卡成就)
+export const ENDLESS_STAGE = {
+  id: 'endless',
+  isEndless: true,
+  difficulty: 'ENDLESS',
+  name: '無盡星海',
+  bgmTheme: 'musicbox',
+  bpm: 84,
+  palette: { bg: '#131936', grid: '#222b58', glow: '#c8b6ff', grass: '#364578' },
+  spawnRateBase: 1.05,
+  hpScale: 1.0,
+  speedScale: 1.0,
+  enemies: ['dandelion', 'box_slime', 'lantern_jelly', 'dango_hopper', 'yarn_roller', 'firefly_wisp'],
+  boss: { id: 'boss_nebula_whale', name: '星海夢境鯨', hp: 12800, speed: 116 },
+};
+
+// 無盡模式成長曲線、Boss 輪替與 60fps 效能上限
+export const ENDLESS_CONFIG = {
+  bossIntervalSec: 90,        // 每 90 秒登場 1 隻強化 Boss
+  maxActiveEnemies: 75,       // 嚴格鎖定同屏小怪數，保留物件池餘裕維持 60fps
+  enemyScaling: {
+    hpPerMin: 0.28,           // 每分鐘小怪血量 +28%
+    speedPerMin: 0.04,        // 每分鐘小怪移速 +4%
+    maxSpeedScale: 1.38,      // 小怪移速安全上限
+    spawnRateStart: 1.05,     // 初始生成間隔 (秒)
+    spawnRateStepPerMin: 0.08,// 每分鐘縮短生成間隔
+    spawnRateMin: 0.42,       // 最快生成間隔上限
+  },
+  bossScaling: {
+    hpPerBoss: 0.22,          // 每多遇 1 隻 Boss 基礎血量 +22%
+    hpPerLoop: 0.65,          // 每完成 1 輪 (4 隻 Boss) 額外血量 +65%
+    speedPerBoss: 0.06,       // 每多遇 1 隻 Boss 移速 +6%
+    maxSpeedMult: 1.36,       // Boss 移速安全上限 (確保慢速貓仍能單手走位)
+    cdPerBoss: 0.05,          // 每多遇 1 隻 Boss 技能間隔縮短 5%
+    minCdMult: 0.68,          // 技能間隔下限，保留預警閃避時間
+  },
+  bossRotation: [
+    {
+      id: 'boss_box_king',
+      name: '巨型紙箱貓王',
+      hp: 7000,
+      speed: 98,
+      bonusStardust: 25,
+      bgmTheme: 'musicbox',
+      palette: { bg: '#1e2749', grid: '#273469', glow: '#ffd166', grass: '#3a5a68' },
+    },
+    {
+      id: 'boss_takoyaki',
+      name: '章魚燒飛行船',
+      hp: 8200,
+      speed: 108,
+      bonusStardust: 35,
+      bgmTheme: 'lofi_epiano',
+      palette: { bg: '#352245', grid: '#4a2e5c', glow: '#ff9ebb', grass: '#6b3e5e' },
+    },
+    {
+      id: 'boss_daruma',
+      name: '巨型招財達摩',
+      hp: 9600,
+      speed: 113,
+      bonusStardust: 45,
+      bgmTheme: 'koto_pentatonic',
+      palette: { bg: '#162b2c', grid: '#203f40', glow: '#9bf6ff', grass: '#2d5753' },
+    },
+    {
+      id: 'boss_nebula_whale',
+      name: '星海夢境鯨',
+      hp: 12800,
+      speed: 116,
+      bonusStardust: 75,
+      isNebulaWhale: true,
+      bgmTheme: 'musicbox',
+      palette: { bg: '#131936', grid: '#222b58', glow: '#c8b6ff', grass: '#364578' },
+    },
+  ],
+  bossDefeatReward: {
+    healHearts: 1,            // 安撫 Boss 掉落補血點心 (回復 1 顆心)
+    triggerMagnet: true,      // 觸發全場吸星清場，順便清理地上星塵保 60fps
+  },
+};
+// === src/config.js 結尾 ===
