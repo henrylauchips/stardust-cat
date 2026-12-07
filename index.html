@@ -443,7 +443,38 @@
     });
   </script>
   
-  <script type="module" src="./src/main.js?v=5" onerror="window.__showErr('載入失敗：main.js 或其引用的模組有語法錯誤或 404')"></script>
+<script type="module">
+  import('./src/main.js?v=5').catch(async (err) => {
+    const files = [
+      './src/config.js?v=5',
+      './src/storage.js?v=5',
+      './src/sprites.js?v=5',
+      './src/entities.js?v=4',
+      './src/weapons.js?v=5',
+      './src/levels.js?v=5',
+      './src/ui.js?v=5',
+      './src/main.js?v=5',
+    ];
+    const logs = ['載入失敗：' + (err && err.message ? err.message : err)];
+    for (const f of files) {
+      try {
+        const res = await fetch(f);
+        if (!res.ok) {
+          logs.push('❌ 404: ' + f);
+          continue;
+        }
+        await import(f);
+        logs.push('✅ OK: ' + f);
+      } catch (e) {
+        logs.push('❌ 錯誤: ' + f + ' -> ' + (e && e.message ? e.message : e));
+      }
+    }
+    const box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;inset:70px 12px auto;z-index:9999;background:#2b1122;color:#ff9ebb;padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap;word-break:break-all;';
+    box.textContent = logs.join('\n');
+    document.body.appendChild(box);
+  });
+</script>
 
 </body>
 </html>
