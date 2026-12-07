@@ -1308,12 +1308,146 @@ function drawBossDaruma(ctx, time, facing, hitFlash, charging) {
   ctx.lineWidth = 1.6;
   ctx.strokeRect(-4, 16, 8, 8);
 
-  // 頭頂小金星
+    // 頭頂小金星
   drawPixelStar(ctx, 0, -32, 5, '#ffd166', '#ffffff');
 
   ctx.restore();
 }
 
+function drawBossNebulaWhale(ctx, time, facing, hitFlash, charging) {
+  const hoverY = Math.sin(time * 2.8) * 7;
+  const tilt = Math.sin(time * 1.8) * 0.05;
+  const tailWave = Math.sin(time * (charging ? 11 : 4.2)) * 6;
+  const finWave = Math.sin(time * 4.6) * 3;
+  drawShadow(ctx, 0, 44, 46, 12, 0.28);
+
+  ctx.save();
+  ctx.translate(0, hoverY);
+  ctx.rotate(tilt);
+  ctx.scale(facing < 0 ? -1 : 1, 1);
+
+  // 緩慢公轉的夢境星芒環
+  const orbX1 = Math.cos(time * 2.1) * 46;
+  const orbY1 = Math.sin(time * 2.1) * 18 - 6;
+  drawPixelStar(ctx, orbX1, orbY1, charging ? 5.5 : 4.2, '#ffe680', '#ffffff');
+
+  // 柔和星雲大尾鰭 (左側)
+  const tailColor = hitFlash > 0 ? '#ffffff' : '#6f63d2';
+  ctx.fillStyle = tailColor;
+  ctx.strokeStyle = '#2a2254';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(-26, 2);
+  ctx.quadraticCurveTo(-40, 2 + tailWave * 0.4, -48, -12 + tailWave);
+  ctx.quadraticCurveTo(-40, -16 + tailWave, -34, -2 + tailWave * 0.5);
+  ctx.quadraticCurveTo(-40, 14 + tailWave, -49, 14 + tailWave);
+  ctx.quadraticCurveTo(-39, 18 + tailWave * 0.7, -26, 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // 尾鰭微光星塵點
+  drawPixelStar(ctx, -47, -11 + tailWave, 3.2, '#9bf6ff', '#ffffff');
+
+  // 頭頂星塵噴泉 (蓄力時增亮放大)
+  const spoutLift = Math.sin(time * 6) * 2.5;
+  const spoutColor = charging ? '#ffe680' : '#9bf6ff';
+  drawSoftGlow(ctx, 14, -34 + spoutLift, charging ? 18 : 13, spoutColor, 0.5);
+  ctx.strokeStyle = spoutColor;
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(14, -24);
+  ctx.quadraticCurveTo(10, -35 + spoutLift, 3, -34 + spoutLift);
+  ctx.moveTo(14, -24);
+  ctx.quadraticCurveTo(18, -36 + spoutLift, 26, -34 + spoutLift);
+  ctx.stroke();
+  drawPixelStar(ctx, 14, -38 + spoutLift, charging ? 5 : 3.8, '#ffffff', spoutColor);
+
+  // 巨型夢境鯨魚圓潤身軀
+  const bodyFill = hitFlash > 0 ? '#ffffff' : '#5352ad';
+  drawPixelOval(ctx, 4, -1, 38, 25, bodyFill, '#241d4a', 3);
+
+  // 身體內部星雲分層、星點與肚皮摺紋
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(4, -1, 36, 23, 0, 0, Math.PI * 2);
+  ctx.clip();
+
+  // 背部星雲漸層光帶
+  ctx.fillStyle = hitFlash > 0 ? '#f3eeff' : '#7a6ef0';
+  ctx.beginPath();
+  ctx.ellipse(-2, -13, 34, 14, -0.1, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 奶紫柔光大肚皮
+  ctx.fillStyle = hitFlash > 0 ? '#ffffff' : '#ece6ff';
+  ctx.beginPath();
+  ctx.ellipse(10, 18, 34, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 鯨魚肚皮療癒直紋
+  ctx.strokeStyle = '#c5b8f2';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-6, 12);
+  ctx.lineTo(-4, 24);
+  ctx.moveTo(4, 11);
+  ctx.lineTo(6, 25);
+  ctx.moveTo(14, 11);
+  ctx.lineTo(16, 25);
+  ctx.moveTo(24, 12);
+  ctx.lineTo(25, 24);
+  ctx.stroke();
+
+  // 背上閃爍星海像素點
+  const starBlink = 0.65 + 0.35 * Math.sin(time * 5);
+  ctx.fillStyle = `rgba(255, 244, 196, ${starBlink.toFixed(2)})`;
+  pxRect(ctx, -16, -12, 3, 3);
+  pxRect(ctx, -4, -16, 3.5, 3.5);
+  pxRect(ctx, 7, -11, 2.5, 2.5);
+  pxRect(ctx, -10, -4, 2.5, 2.5);
+  ctx.fillStyle = '#9bf6ff';
+  pxRect(ctx, -20, -6, 2.5, 2.5);
+  pxRect(ctx, 1, -18, 2.5, 2.5);
+  ctx.restore();
+
+  // 側邊擺動小胸鰭
+  ctx.fillStyle = hitFlash > 0 ? '#ffffff' : '#6c64d4';
+  ctx.strokeStyle = '#241d4a';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(2, 10);
+  ctx.quadraticCurveTo(-8, 24 + finWave, -15, 22 + finWave);
+  ctx.quadraticCurveTo(-8, 12, -2, 8);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // 額頭星月徽章
+  drawPixelStar(ctx, 22, -13, 4.5, '#ffd166', '#ffffff');
+
+  // 溫柔星空大眼與腮紅
+  drawPixelOval(ctx, 25, -1, 5.5, 5.5, charging ? '#ffe680' : '#1e193b', '#ffffff', 1.8);
+  pxRect(ctx, 23, -3.5, 2.2, 2.2, '#ffffff');
+  pxRect(ctx, 26.5, 0.5, 1.5, 1.5, '#9bf6ff');
+  ctx.fillStyle = 'rgba(255, 158, 198, 0.58)';
+  pxRect(ctx, 16, 5, 7, 4);
+
+  // 柔和微笑弧線
+  ctx.strokeStyle = '#3a2f6b';
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(24, 9);
+  ctx.quadraticCurveTo(32, 11, 38, 6);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// 4. 星塵寶石、3 種場地驚喜道具、Boss 攻擊地面預警光圈
 // ---------------------------------------------------------------------------
 // 4. 星塵寶石、3 種場地驚喜道具、Boss 攻擊地面預警光圈
 // ---------------------------------------------------------------------------
