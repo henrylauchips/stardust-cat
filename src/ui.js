@@ -1364,6 +1364,15 @@ export class GameUI {
       }
     });
 
+        const catNestBtn = root.querySelector('[data-action="catNest"]');
+    if (catNestBtn) {
+      catNestBtn.addEventListener('click', () => {
+        if (handlers && typeof handlers.onOpenCatNest === 'function') {
+          handlers.onOpenCatNest();
+        }
+      });
+    }
+
     const endingBtn = root.querySelector('[data-action="ending"]');
     if (endingBtn) {
       endingBtn.addEventListener('click', () => {
@@ -1372,6 +1381,92 @@ export class GameUI {
         }
       });
     }
+  }
+
+  showCatNestModal({ storage, onBuyUpgrade, onClose }) {
+    this.hideHud();
+    this.catPreviewCanvases = [];
+
+    const render = (preserveScrollTop = 0) => {
+      const stardust = storage.getStardust();
+
+      const cardsHtml = CAT_NEST_UPGRADES.map((item) => {
+        const lv = storage.getNestUpgradeLevel(item.id);
+        const isMax = lv >= item.maxLv;
+        const cost = storage.getNextNestUpgradeCost(item.id);
+        const canBuy = !isMax && cost !== null && stardust >= cost;
+
+        const dotsHtml = Array.from({ length: item.maxLv }, (_v, idx) =>
+          `<span class="nest-dot ${idx < lv ? 'filled' : ''}"></span>`
+        ).join('');
+
+        const btnText = isMax ? '已滿級' : `✨ ${cost}`;
+        const btnClass = isMax ? 'nest-buy-btn maxed' : 'nest-buy-btn';
+
+        return `
+          <div class="nest-card">
+            <div class="nest-icon">${item.icon}</div>
+            <div class="nest-info">
+              <div class="nest-name-row">
+                <span class="nest-name">${escapeHtml(item.name)}</span>
+              </div>
+              <div class="nest-effect">${escapeHtml(item.effectLabel)}（Lv.${lv}/${item.maxLv}）</div>
+              <div class="nest-dots">${dotsHtml}</div>
+            </div>
+            <button
+              type="button"
+              class="${btnClass}"
+              data-upgrade-id="${item.id}"
+              ${isMax || !canBuy ? 'disabled' : ''}
+            >${btnText}</button>
+          </div>
+        `;
+      }).join('');
+
+      this._setOverlayHtml(`
+        <div class="nest-modal ui-interactive">
+          <div class="nest-header">
+            <div>
+              <h2 class="nest-title">🏠 星塵貓窩</h2>
+              <p class="nest-sub">使用星塵永久強化所有貓咪能力</p>
+            </div>
+            <div class="stardust-pill">✨ ${stardust}</div>
+          </div>
+          <div class="nest-list" data-ref="nestList">${cardsHtml}</div>
+          <button type="button" class="nest-close-btn" data-action="closeNest">返回主選單</button>
+        </div>
+      `);
+
+      const root = this.overlayRootEl;
+      const listEl = root.querySelector('[data-ref="nestList"]');
+      if (listEl && preserveScrollTop > 0) {
+        listEl.scrollTop = preserveScrollTop;
+      }
+
+      root.querySelectorAll('[data-upgrade-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const upgradeId = btn.getAttribute('data-upgrade-id');
+          if (typeof onBuyUpgrade === 'function') {
+            const res = onBuyUpgrade(upgradeId);
+            if (res && res.ok) {
+              const prevScroll = listEl ? listEl.scrollTop : 0;
+              render(prevScroll);
+            }
+          }
+        });
+      });
+
+      const closeBtn = root.querySelector('[data-action="closeNest"]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          if (typeof onClose === 'function') {
+            onClose();
+          }
+        });
+      }
+    };
+
+    render(0);
   }
 
   updateMenuPreviews(time) {
