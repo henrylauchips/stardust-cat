@@ -1418,13 +1418,15 @@ export function applyUpgradeChoice(choice, player, weaponSystem, particles = nul
     return;
   }
 
-  switch (choice.id) {
+   switch (choice.id) {
     case 'heal_heart': {
       if (player.hp < player.maxHp) {
         player.heal(1.0);
-      } else {
-        player.maxHp = roundHalf(player.maxHp + 0.5);
+      } else if (player.maxHp < 10) {
+        player.maxHp = Math.min(10, roundHalf(player.maxHp + 0.5));
         player.hp = player.maxHp;
+      } else {
+        player.dmgMult *= 1.08;
       }
       if (particles) {
         particles.spawnHealHearts(player.x, player.y, 6);
@@ -1432,19 +1434,19 @@ export function applyUpgradeChoice(choice, player, weaponSystem, particles = nul
       break;
     }
     case 'passive_speed':
-      player.speedMult *= 1.12;
+      player.speedMult = Math.min(1.85, player.speedMult * 1.12);
       if (particles) {
         particles.spawnBurst(player.x, player.y, 10, '#9bf6ff', 120, 0.38);
       }
       break;
     case 'passive_magnet':
-      player.magnetMult *= 1.28;
+      player.magnetMult = Math.min(3.2, player.magnetMult * 1.28);
       if (particles) {
         particles.spawnRing(player.x, player.y, 14, 90, '#9bf6ff', 0.42);
       }
       break;
     case 'passive_haste':
-      player.bonusCdMult *= 0.9;
+      player.bonusCdMult = Math.max(0.48, player.bonusCdMult * 0.9);
       if (particles) {
         particles.spawnBurst(player.x, player.y, 10, '#ffe66d', 130, 0.38);
       }
@@ -1453,6 +1455,14 @@ export function applyUpgradeChoice(choice, player, weaponSystem, particles = nul
       player.dmgMult *= 1.16;
       if (particles) {
         particles.spawnBurst(player.x, player.y, 12, '#ff9ebb', 140, 0.42);
+      }
+      break;
+    case 'passive_harmony':
+      player.dmgMult *= 1.1;
+      player.heal(0.5);
+      if (particles) {
+        particles.spawnHealHearts(player.x, player.y, 4);
+        particles.spawnBurst(player.x, player.y, 10, '#c8b6ff', 130, 0.4);
       }
       break;
     default:
