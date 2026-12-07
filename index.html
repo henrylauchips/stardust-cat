@@ -201,7 +201,7 @@
       }
     }
 
-    @keyframes toast-out {
+       @keyframes toast-out {
       from {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -210,6 +210,178 @@
         opacity: 0;
         transform: translateY(-10px) scale(0.96);
       }
+    }
+
+    /* 星塵貓窩與星塵餘額樣式 */
+    .stardust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.16);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--accent-gold);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nest-modal {
+      width: 100%;
+      max-width: 360px;
+      max-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 209, 102, 0.34);
+      box-shadow: 0 16px 40px rgba(7, 10, 26, 0.6);
+      color: var(--text-main);
+    }
+
+    .nest-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nest-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff6d6;
+    }
+
+    .nest-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-right: 2px;
+    }
+
+    .nest-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(34, 44, 86, 0.72);
+      border: 1px solid var(--panel-border);
+    }
+
+    .nest-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 209, 102, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .nest-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nest-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nest-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .nest-effect {
+      font-size: 11px;
+      color: var(--accent-cyan);
+      margin-top: 2px;
+    }
+
+    .nest-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
+    .nest-dot {
+      width: 14px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .nest-dot.filled {
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-pink));
+      box-shadow: 0 0 6px rgba(255, 209, 102, 0.55);
+    }
+
+    .nest-buy-btn {
+      flex-shrink: 0;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #251a05;
+      background: linear-gradient(135deg, #ffe28a, #ffb86c);
+      box-shadow: 0 4px 12px rgba(255, 209, 102, 0.28);
+    }
+
+    .nest-buy-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .nest-buy-btn:disabled {
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .nest-buy-btn.maxed {
+      color: #0e2c33;
+      background: linear-gradient(135deg, #9bf6ff, #caffbf);
+    }
+
+    .nest-close-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--panel-border);
+    }
+
+    .result-stardust-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      font-size: 13px;
+      color: #fff6d6;
     }
   </style>
 </head>
