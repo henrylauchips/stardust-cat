@@ -994,7 +994,7 @@ export function drawBoss(ctx, boss, time = 0) {
   ctx.translate(x, y);
   ctx.scale(scale, scale);
 
-    // Boss 專屬氣場光環
+      // Boss 專屬氣場光環
   let auraColor = '#ffd166';
   if (type === 'boss_takoyaki') {
     auraColor = '#ff9ebb';
