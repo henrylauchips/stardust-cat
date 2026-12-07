@@ -1233,7 +1233,8 @@ export class GameUI {
           </div>
         </div>
 
-        <button type="button" class="primary-btn" data-action="start">開始星夜冒險</button>
+             <button type="button" class="primary-btn" data-action="start">開始星夜冒險</button>
+        <button type="button" class="secondary-btn" data-action="catNest">🏠 星塵貓窩・✨ ${save.stardust}${canAffordNest ? '（可強化！）' : ''}</button>
         ${allCleared ? '<button type="button" class="secondary-btn" data-action="ending">✨ 重溫星空茶會 Ending</button>' : ''}
       </div>
     `);
