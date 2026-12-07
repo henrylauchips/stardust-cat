@@ -217,6 +217,66 @@ export const ACHIEVEMENTS = [
   { id: 'ach_stars_500', name: '星塵收藏家', desc: '累計收集 500 顆星塵（解鎖三花糰子貓）', check: (s) => s.totalStars >= 500 },
   { id: 'ach_nohit_60', name: '優雅散步者', desc: '單局連續 60 秒無傷（解鎖抹茶胖橘貓）', check: (s) => s.bestNoHitSec >= 60 },
   { id: 'ach_stage2', name: '夜市探險貓', desc: '通關第 2 關（解鎖星空黑貓）', check: (s) => s.clearedStages.includes(2) },
-  { id: 'ach_kills_300', name: '溫柔安撫師', desc: '累計安撫 300 隻小怪（解鎖溫泉白貓）', check: (s) => s.totalKills >= 300 },
+    { id: 'ach_kills_300', name: '溫柔安撫師', desc: '累計安撫 300 隻小怪（解鎖溫泉白貓）', check: (s) => s.totalKills >= 300 },
   { id: 'ach_all_clear', name: '星空茶會主角', desc: '通關全部 3 個關卡並解鎖 Ending', check: (s) => s.clearedStages.length >= 3 },
 ];
+
+export const CAT_NEST_UPGRADES = [
+  {
+    id: 'nest_bed',
+    name: '軟綿綿貓窩',
+    icon: '🛏️',
+    desc: '增加最大體力上限，走位更安心',
+    effectLabel: '每級 +0.5 顆心',
+    maxLv: 5,
+    costs: [20, 40, 70, 110, 160],
+    perLv: 1, // 對應半顆心 (+1 maxHp)
+  },
+  {
+    id: 'star_fish',
+    name: '星光小魚乾',
+    icon: '🐟',
+    desc: '提升所有武器的基礎傷害',
+    effectLabel: '每級傷害 +6%',
+    maxLv: 5,
+    costs: [20, 40, 70, 110, 160],
+    perLv: 0.06,
+  },
+  {
+    id: 'fluff_magnet',
+    name: '毛球磁力墊',
+    icon: '🧶',
+    desc: '擴大經驗與星塵的自動吸附範圍',
+    effectLabel: '每級範圍 +12%',
+    maxLv: 5,
+    costs: [20, 40, 70, 110, 160],
+    perLv: 0.12,
+  },
+  {
+    id: 'wish_jar',
+    name: '流星許願瓶',
+    icon: '🫙',
+    desc: '加快星光派對 Fever 能量充能',
+    effectLabel: '每級充能 +10%',
+    maxLv: 5,
+    costs: [20, 40, 70, 110, 160],
+    perLv: 0.10,
+  },
+  {
+    id: 'lucky_bell',
+    name: '幸運招財鈴',
+    icon: '🔔',
+    desc: '提高每局結算獲得的星塵數量',
+    effectLabel: '每級收益 +15%',
+    maxLv: 5,
+    costs: [20, 40, 70, 110, 160],
+    perLv: 0.15,
+  },
+];
+
+export const STARDUST_REWARD = {
+  per10Sec: 2,
+  per10Kills: 1,
+  bossBonus: { 1: 25, 2: 40, 3: 60 },
+  minReward: 5,
+};
