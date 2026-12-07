@@ -1,7 +1,7 @@
-// src/weapons.js — 《星塵貓大作戰》6 種自動攻擊武器（Lv1-5）與升級三選一系統
+////src/weapons.js - 《星塵貓大作戰》6 種自動攻擊武器（Lv1-5）與升級三選一系統
 
-import { GAME_CONFIG, WEAPONS } from './config.js';
-import { ObjectPool } from './entities.js';
+import { GAME_CONFIG, WEAPONS } from './config.js?v=5';
+import { ObjectPool } from './entities.js?v=4';
 
 const WEAPON_IDS = Object.keys(WEAPONS);
 
