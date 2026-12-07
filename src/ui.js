@@ -1205,7 +1205,7 @@ export class GameUI {
         <div class="menu-header">
           <div>
             <h1 class="menu-title">✦ 星塵貓大作戰</h1>
-            <p class="menu-subtitle">累計星塵 ${save.totalStars} ・成就 ${save.unlockedAchievements.length}/${ACHIEVEMENTS.length}</p>
+                        <p class="menu-subtitle">星塵 ✨ ${save.stardust} ・成就 ${save.unlockedAchievements.length}/${ACHIEVEMENTS.length}</p>
           </div>
           <div class="menu-top-actions">
             <button type="button" class="menu-pill-btn" data-action="achievements">🏆 成就</button>
