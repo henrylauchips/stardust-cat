@@ -1137,7 +1137,11 @@ export class GameUI {
     );
     this.menuFocusedCatIndex = currentCatIdx;
 
-    const allCleared = save.clearedStages.length >= STAGES.length;
+        const allCleared = save.clearedStages.length >= STAGES.length;
+    const canAffordNest = CAT_NEST_UPGRADES.some((u) => {
+      const cost = storage.getNextNestUpgradeCost(u.id);
+      return cost !== null && save.stardust >= cost;
+    });
 
     const stagesHtml = STAGES.map((stage) => {
       const isSelected = stage.id === this.menuSelectedStageId;
