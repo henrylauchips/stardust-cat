@@ -388,13 +388,14 @@ export class ScreenShake {
 // ---------------------------------------------------------------------------
 
 export class Player {
-  constructor(catId = CATS[0].id) {
+  constructor(catId = CATS[0].id, nestBonuses = null) {
     this._moveVec = { x: 0, y: 0 };
-    this.init(catId);
+    this.init(catId, nestBonuses);
   }
 
-  init(catId) {
+  init(catId, nestBonuses = null) {
     const cat = CAT_MAP.get(catId) || CATS[0];
+    const bonuses = nestBonuses || {};
     this.cat = cat;
     this.catId = cat.id;
 
@@ -407,8 +408,10 @@ export class Player {
     this.moving = false;
 
     this.hitboxR = GAME_CONFIG.PLAYER_HITBOX_R;
-    this.maxHp = cat.stats.maxHp;
-    this.hp = cat.stats.maxHp;
+    // 貓窩「軟綿綿貓窩」每級 extraMaxHp 為 1，對應遊戲內 0.5 顆心
+    const extraHearts = (Number(bonuses.extraMaxHp) || 0) * 0.5;
+    this.maxHp = roundHalf(cat.stats.maxHp + extraHearts);
+    this.hp = this.maxHp;
 
     this.invincibleTimer = 0;
     this.hurtFlash = 0;
@@ -421,17 +424,18 @@ export class Player {
     // 溫泉白貓升級釋放全屏擊退星波
     this.hasLevelNova = Boolean(cat.stats.levelNova);
 
-    // 局內升級卡片累積的被動加成
+    // 局外貓窩永久加成 + 局內升級卡片累積的被動加成
     this.speedMult = 1.0;
-    this.magnetMult = 1.0;
+    this.magnetMult = Number(bonuses.magnetMult) || 1.0;
     this.bonusCdMult = 1.0;
-    this.dmgMult = 1.0;
+    this.dmgMult = Number(bonuses.dmgMult) || 1.0;
 
     // 星光派對 Fever Time 狀態（約吃 48 顆星塵觸發，持續 6.5 秒）
     this.fever = 0;
     this.feverMax = 48;
     this.feverDuration = 6.5;
     this.feverTimer = 0;
+    this.feverGainMult = Number(bonuses.feverMult) || 1.0;
 
     // 經驗與等級系統（配合每關 2 分鐘節奏）
     this.level = 1;
@@ -467,7 +471,7 @@ export class Player {
     if (this.dead || this.feverTimer > 0 || amount <= 0) {
       return false;
     }
-    this.fever += amount;
+    this.fever += amount * this.feverGainMult;
     if (this.fever >= this.feverMax) {
       this.fever = 0;
       this.feverTimer = this.feverDuration;
