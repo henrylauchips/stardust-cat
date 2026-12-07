@@ -994,11 +994,18 @@ export function drawBoss(ctx, boss, time = 0) {
   ctx.translate(x, y);
   ctx.scale(scale, scale);
 
-  // Boss 專屬氣場光環
-  const auraColor =
-    type === 'boss_takoyaki' ? '#ff9ebb' : type === 'boss_daruma' ? '#ff6b6b' : '#ffd166';
+    // Boss 專屬氣場光環
+  let auraColor = '#ffd166';
+  if (type === 'boss_takoyaki') {
+    auraColor = '#ff9ebb';
+  } else if (type === 'boss_daruma') {
+    auraColor = '#ff6b6b';
+  } else if (type === 'boss_nebula_whale') {
+    auraColor = '#c8b6ff';
+  }
+  const auraRadius = type === 'boss_nebula_whale' ? 68 : 62;
   const auraPulse = charging ? 0.55 + 0.25 * Math.sin(time * 18) : 0.32 + 0.1 * Math.sin(time * 4);
-  drawSoftGlow(ctx, 0, 0, 62, auraColor, auraPulse);
+  drawSoftGlow(ctx, 0, 0, auraRadius, auraColor, auraPulse);
 
   switch (type) {
     case 'boss_box_king':
@@ -1009,6 +1016,9 @@ export function drawBoss(ctx, boss, time = 0) {
       break;
     case 'boss_daruma':
       drawBossDaruma(ctx, time, facing, hitFlash, charging);
+      break;
+    case 'boss_nebula_whale':
+      drawBossNebulaWhale(ctx, time, facing, hitFlash, charging);
       break;
     default:
       drawBossBoxKing(ctx, time, facing, hitFlash, charging);
