@@ -1,4 +1,4 @@
-// src/levels.js - 《星塵貓大作戰》關卡波次導演、無盡星海輪替與星空茶會互動 Ending
+//src/levels.js - 《星塵貓大作戰》關卡波次導演、無盡星海輪替與星空茶會互動 Ending
 
 import { GAME_CONFIG, STAGES, CATS, ENDLESS_STAGE, ENDLESS_CONFIG } from './config.js?v=5';
 import { ObjectPool } from './entities.js?v=4';
