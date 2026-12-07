@@ -15,9 +15,9 @@ import {
   Player,
   EnemyPool,
   GemPool,
-  ParticlePool,
+    ParticlePool,
   PickupPool,
-} from './entities.js';
+} from './entities.js?v=4';
 import {
   WeaponSystem,
   generateUpgradeChoices,
