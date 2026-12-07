@@ -1,7 +1,7 @@
 // src/main.js — 《星塵貓大作戰》主迴圈、畫布適配、生命週期防掉血保護與全模組整合
 
-import { GAME_CONFIG, STAGES, STARDUST_REWARD } from './config.js';
-import { storage } from './storage.js';
+import { GAME_CONFIG, STAGES, STARDUST_REWARD } from './config.js?v=4';
+import { storage } from './storage.js?v=4';
 import {
   drawBackground,
   drawCat,
