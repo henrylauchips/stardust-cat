@@ -1335,12 +1335,18 @@ export function generateUpgradeChoices(player, weaponSystem, count = 3) {
     passivePool.push({ ...PASSIVE_UPGRADES.heal_heart });
   }
 
-  const statPassives = shuffleInPlace([
-    { ...PASSIVE_UPGRADES.passive_speed },
-    { ...PASSIVE_UPGRADES.passive_magnet },
-    { ...PASSIVE_UPGRADES.passive_haste },
-    { ...PASSIVE_UPGRADES.passive_power },
-  ]);
+    const statList = [{ ...PASSIVE_UPGRADES.passive_power }];
+  if ((player.speedMult || 1) < 1.84) {
+    statList.push({ ...PASSIVE_UPGRADES.passive_speed });
+  }
+  if ((player.magnetMult || 1) < 3.19) {
+    statList.push({ ...PASSIVE_UPGRADES.passive_magnet });
+  }
+  if ((player.bonusCdMult || 1) > 0.49) {
+    statList.push({ ...PASSIVE_UPGRADES.passive_haste });
+  }
+  statList.push({ ...PASSIVE_UPGRADES.passive_harmony });
+  const statPassives = shuffleInPlace(statList);
 
   for (let i = 0; i < statPassives.length; i++) {
     passivePool.push(statPassives[i]);
