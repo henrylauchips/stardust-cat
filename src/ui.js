@@ -1672,7 +1672,15 @@ export class GameUI {
   // 通關／結束結算面板
   // -------------------------------------------------------------------------
 
-  showResultScreen({ victory, stage, player, allCleared, handlers }) {
+    showResultScreen({
+    victory,
+    stage,
+    player,
+    allCleared,
+    earnedStardust = 0,
+    totalStardust = 0,
+    handlers,
+  }) {
     const nextStage = STAGES.find((s) => s.id === stage.id + 1) || null;
     const title = victory ? '✦ 星夜安撫成功！✦' : '🌙 貓咪累了，先打個盹';
     const sub = victory
@@ -1712,7 +1720,13 @@ export class GameUI {
           </div>
         </div>
 
+        <div class="result-stardust-box">
+          <span>✨ 貓窩結算星塵 <strong>+${earnedStardust}</strong></span>
+          <span>持有 ✨ ${totalStardust}</span>
+        </div>
+
         ${primaryActionHtml}
+        <button type="button" class="secondary-btn" data-action="catNest">🏠 前往星塵貓窩強化</button>
         ${victory && nextStage && !allCleared ? '<button type="button" class="secondary-btn" data-action="retry">重玩本關</button>' : ''}
         <button type="button" class="secondary-btn" data-action="menu">返回選單換貓咪</button>
       </div>
@@ -1724,6 +1738,15 @@ export class GameUI {
       endingBtn.addEventListener('click', () => {
         if (handlers && typeof handlers.onOpenEnding === 'function') {
           handlers.onOpenEnding();
+        }
+      });
+    }
+
+    const catNestBtn = root.querySelector('[data-action="catNest"]');
+    if (catNestBtn) {
+      catNestBtn.addEventListener('click', () => {
+        if (handlers && typeof handlers.onOpenCatNest === 'function') {
+          handlers.onOpenCatNest();
         }
       });
     }
@@ -1752,6 +1775,7 @@ export class GameUI {
       }
     });
   }
+// === showResultScreen 更新完成 ===
 
   // -------------------------------------------------------------------------
   // 星空茶會 Ending 輕量操作列（不擋點擊綻放像素煙火）
