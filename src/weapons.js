@@ -85,13 +85,21 @@ export const PASSIVE_UPGRADES = {
     badge: '屬性強化',
     desc: '全部武器攻擊冷卻永久 -10%',
   },
-  passive_power: {
+    passive_power: {
     id: 'passive_power',
     kind: 'passive',
     name: '閃耀星塵祝福',
     icon: '🌟',
     badge: '屬性強化',
     desc: '全部武器傷害永久 +16%',
+  },
+  passive_harmony: {
+    id: 'passive_harmony',
+    kind: 'passive',
+    name: '星光共鳴',
+    icon: '💫',
+    badge: '無盡守護',
+    desc: '全部武器傷害 +10%，並溫柔回復 0.5 顆愛心',
   },
 };
 
